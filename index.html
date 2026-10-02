@@ -1,994 +1,520 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de-CH">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Contrivo — Persönliche IT-Begleitung Basel</title>
-<meta name="description" content="Geduldige, persönliche IT-Begleitung für Seniorinnen und Senioren in Basel. Hilfe mit Smartphone, Tablet und Computer — bei Ihnen zuhause, in Ihrem Tempo.">
+<title>Contrivo – Hilfe mit Handy, Tablet und Computer in Basel</title>
+<meta name="description" content="Geduldige Hilfe mit Handy, Tablet und Computer für Menschen ab 60 in Basel und Baselland. Bei Ihnen zuhause, ohne Fachwörter. Erstes Gespräch kostenlos.">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --ink: #1A1A1A;
-    --ink-soft: #4A4A4A;
-    --ink-mute: #8A8A8A;
-    --paper: #FFFFFF;
-    --paper-warm: #F7F5F1;
-    --accent: #185FA5;
-    --accent-light: #E6F1FB;
-    --line: #E4E2DC;
+    --bg: #FBF8F3;          /* warmes Off-White */
+    --sand: #F3ECE1;        /* warme Abschnittsfarbe */
+    --white: #FFFFFF;
+    --ink: #1F1F1F;         /* Haupttext */
+    --ink-soft: #3D3D3D;    /* Nebentext, Kontrast > 10:1 */
+    --accent: #0B5D63;      /* Petrol, Kontrast auf Weiss > 7:1 */
+    --accent-dark: #084A4F;
+    --accent-light: #E2EFEE;
+    --warm: #A34A24;        /* Terrakotta für kleine Akzente */
+    --line: #DDD3C3;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { font-size: 100%; scroll-behavior: smooth; scroll-padding-top: 96px; }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-    color: var(--ink);
-    background: var(--paper);
+    font-family: "Atkinson Hyperlegible", -apple-system, "Segoe UI", Arial, sans-serif;
+    font-size: 1.25rem;          /* 20px */
     line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
+    color: var(--ink);
+    background: var(--bg);
+    padding-bottom: 90px;        /* Platz für WhatsApp-Knopf */
   }
   img { max-width: 100%; display: block; }
-  a { text-decoration: none; color: inherit; }
+  h1, h2, h3 { font-family: "Source Serif 4", Georgia, serif; font-weight: 600; line-height: 1.2; color: var(--ink); }
+  h2 { font-size: 2.375rem; margin-bottom: 16px; }
+  h3 { font-size: 1.5rem; margin-bottom: 8px; }
+  p { max-width: 64ch; }
+  a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+    outline: 3px solid var(--warm); outline-offset: 3px;
+  }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 32px; }
+  section { padding: 88px 0; }
+  .section-intro { font-size: 1.25rem; color: var(--ink-soft); margin-bottom: 48px; }
 
-  /* NAV */
-  nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 24px 48px;
-    border-bottom: 1px solid var(--line);
-    position: sticky;
-    top: 0;
-    background: rgba(255,255,255,0.92);
-    backdrop-filter: blur(8px);
-    z-index: 100;
+  /* BUTTONS */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+    min-height: 60px; padding: 14px 30px;
+    border-radius: 12px; font-size: 1.25rem; font-weight: 700;
+    text-decoration: none; cursor: pointer; border: 2px solid var(--accent);
+    font-family: inherit;
   }
-  .logo img { height: 32px; width: auto; display: block; }
-  .nav-links { display: flex; gap: 36px; align-items: center; font-size: 15px; color: var(--ink-soft); }
-  .nav-cta {
-    border: 1px solid var(--ink);
-    border-radius: 6px;
-    padding: 10px 22px;
-    color: var(--ink);
-    font-weight: 500;
-    transition: all 0.2s;
+  .btn svg { width: 24px; height: 24px; flex-shrink: 0; }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+  .btn-secondary { background: var(--white); color: var(--accent); }
+  .btn-secondary:hover { background: var(--accent-light); }
+
+  /* HEADER */
+  header {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--bg); border-bottom: 1px solid var(--line);
   }
-  .nav-cta:hover { background: var(--ink); color: var(--paper); }
+  .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 84px; }
+  .logo img { height: 34px; width: auto; }
+  .header-nav { display: flex; align-items: center; gap: 28px; }
+  .header-nav a.navlink { color: var(--ink); font-size: 1.125rem; }
+  .header-call { min-height: 52px; padding: 10px 20px; font-size: 1.125rem; }
+  .header-call .short { display: none; }
 
   /* HERO */
-  .hero {
-    display: grid;
-    grid-template-columns: 1.05fr 0.95fr;
-    gap: 60px;
-    align-items: center;
-    max-width: 1180px;
-    margin: 0 auto;
-    padding: 90px 48px 100px;
-  }
-  .eyebrow {
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 22px;
-  }
-  h1 {
-    font-size: 50px;
-    font-weight: 600;
-    line-height: 1.18;
-    letter-spacing: -0.5px;
-    margin-bottom: 26px;
-  }
-  .hero-sub {
-    font-size: 19px;
-    color: var(--ink-soft);
-    line-height: 1.65;
-    margin-bottom: 38px;
-    max-width: 480px;
-  }
-  .cta-row { display: flex; gap: 16px; flex-wrap: wrap; }
-  .btn-primary {
-    background: var(--ink);
-    color: var(--paper);
-    padding: 16px 30px;
-    border-radius: 6px;
-    font-size: 16px;
-    font-weight: 600;
-    transition: opacity 0.2s;
-  }
-  .btn-primary:hover { opacity: 0.85; }
-  .btn-secondary {
-    border: 1px solid var(--line);
-    padding: 16px 30px;
-    border-radius: 6px;
-    font-size: 16px;
-    font-weight: 500;
-    color: var(--ink);
-    transition: border-color 0.2s;
-  }
-  .btn-secondary:hover { border-color: var(--ink); }
+  .hero { padding: 72px 0 80px; }
+  .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 64px; align-items: center; }
+  .hero h1 { font-size: 3.25rem; margin-bottom: 24px; }
+  .hero-lead { font-size: 1.4rem; color: var(--ink-soft); margin-bottom: 36px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 20px; }
+  .hero-note { font-size: 1.125rem; color: var(--ink-soft); }
+  .hero-photo { border-radius: 20px; overflow: hidden; background: var(--sand); aspect-ratio: 4 / 4.6; }
+  .hero-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .hero-caption { margin-top: 14px; font-size: 1.0625rem; color: var(--ink-soft); }
+  .hero-caption strong { color: var(--ink); }
 
-  .hero-image-wrap { position: relative; }
-  .hero-image {
-    border-radius: 16px;
-    overflow: hidden;
-    aspect-ratio: 4/4.6;
-    background: var(--paper-warm);
-  }
-  .hero-image img { width: 100%; height: 100%; object-fit: cover; }
-  .hero-card {
-    position: absolute;
-    bottom: -22px;
-    left: -22px;
-    background: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 18px 24px;
-    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
-  }
-  .hero-card-name { font-size: 16px; font-weight: 600; margin-bottom: 2px; }
-  .hero-card-sub { font-size: 13px; color: var(--ink-mute); }
+  /* VERTRAUENSLEISTE */
+  .trust { background: var(--accent); color: #fff; padding: 28px 0; }
+  .trust ul { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px 28px; }
+  .trust li { display: flex; gap: 12px; align-items: flex-start; font-size: 1.125rem; font-weight: 700; line-height: 1.4; }
+  .trust li::before { content: "✓"; font-size: 1.3rem; line-height: 1.1; }
 
-  /* WHY SECTION */
-  .why {
-    background: var(--paper-warm);
-    padding: 80px 48px;
+  /* HILFE */
+  .help-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .help-card { background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 30px 28px; }
+  .help-icon {
+    width: 56px; height: 56px; border-radius: 14px; background: var(--accent-light);
+    display: flex; align-items: center; justify-content: center; margin-bottom: 18px;
   }
-  .section-eyebrow {
-    text-align: center;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--ink-mute);
-    margin-bottom: 48px;
-  }
-  .why-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 50px;
-    max-width: 1040px;
-    margin: 0 auto;
-  }
-  .why-num {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--accent);
-    margin-bottom: 12px;
-    letter-spacing: 0.5px;
-  }
-  .why-title { font-size: 19px; font-weight: 600; margin-bottom: 12px; }
-  .why-text { font-size: 15px; color: var(--ink-soft); line-height: 1.65; }
+  .help-icon svg { width: 28px; height: 28px; stroke: var(--accent); }
+  .help-card p { color: var(--ink-soft); }
+  .help-more { margin-top: 36px; font-size: 1.25rem; }
 
-  /* SERVICES */
-  .services { padding: 90px 48px; text-align: center; }
-  .services h2 {
-    font-size: 36px;
-    font-weight: 600;
-    letter-spacing: -0.5px;
-    margin-bottom: 56px;
+  /* ABLAUF */
+  .steps { background: var(--sand); }
+  .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; counter-reset: step; }
+  .step-num {
+    width: 56px; height: 56px; border-radius: 50%; background: var(--white); border: 2px solid var(--warm);
+    color: var(--warm); font-weight: 700; font-size: 1.5rem;
+    display: flex; align-items: center; justify-content: center; margin-bottom: 18px;
   }
-  .service-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-    max-width: 1040px;
-    margin: 0 auto;
-  }
-  .service-card {
-    background: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 34px 28px;
-    text-align: left;
-    transition: border-color 0.2s, transform 0.2s;
-  }
-  .service-card:hover { border-color: var(--accent); transform: translateY(-3px); }
-  .service-icon {
-    width: 44px;
-    height: 44px;
-    border-radius: 10px;
-    background: var(--accent-light);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 20px;
-    font-size: 20px;
-  }
-  .service-title { font-size: 18px; font-weight: 600; margin-bottom: 10px; }
-  .service-text { font-size: 14.5px; color: var(--ink-soft); line-height: 1.65; margin-bottom: 18px; }
-  .service-link { font-size: 14px; color: var(--accent); font-weight: 500; }
+  .step p { color: var(--ink-soft); }
 
-  /* PRICING */
-  .pricing {
-    background: var(--paper-warm);
-    padding: 90px 48px;
-    text-align: center;
-  }
-  .pricing h2 {
-    font-size: 36px;
-    font-weight: 600;
-    letter-spacing: -0.5px;
-    margin-bottom: 16px;
-  }
-  .pricing-sub {
-    font-size: 17px;
-    color: var(--ink-soft);
-    margin-bottom: 56px;
-  }
-  .pricing-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-    max-width: 1040px;
-    margin: 0 auto;
-  }
-  .pricing-card {
-    background: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 36px 28px;
-    text-align: left;
-  }
-  .pricing-card.featured {
-    border-color: var(--accent);
-    position: relative;
-  }
-  .pricing-badge {
-    position: absolute;
-    top: -12px;
-    left: 28px;
-    background: var(--accent);
-    color: white;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    padding: 4px 12px;
-    border-radius: 20px;
-  }
-  .pricing-name {
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: var(--ink-mute);
-    margin-bottom: 16px;
-  }
-  .pricing-price {
-    font-size: 44px;
-    font-weight: 700;
-    letter-spacing: -1px;
-    color: var(--ink);
-    line-height: 1;
-    margin-bottom: 6px;
-  }
-  .pricing-price span {
-    font-size: 18px;
-    font-weight: 500;
-    color: var(--ink-soft);
-    letter-spacing: 0;
-  }
-  .pricing-duration {
-    font-size: 14px;
-    color: var(--ink-mute);
-    margin-bottom: 28px;
-  }
-  .pricing-features {
-    list-style: none;
-    margin-bottom: 32px;
-  }
-  .pricing-features li {
-    font-size: 14.5px;
-    color: var(--ink-soft);
-    padding: 8px 0;
-    border-bottom: 1px solid var(--line);
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .pricing-features li:last-child { border-bottom: none; }
-  .pricing-features li::before {
-    content: "✓";
-    color: var(--accent);
-    font-weight: 700;
-    font-size: 13px;
-    flex-shrink: 0;
-  }
-  .pricing-cta {
-    display: block;
-    text-align: center;
-    padding: 13px 20px;
-    border-radius: 8px;
-    font-size: 15px;
-    font-weight: 600;
-    border: 1px solid var(--ink);
-    color: var(--ink);
-    transition: all 0.2s;
-  }
-  .pricing-cta:hover { background: var(--ink); color: var(--paper); }
-  .pricing-card.featured .pricing-cta {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: white;
-  }
-  .pricing-card.featured .pricing-cta:hover { opacity: 0.88; }
-  .pricing-note {
-    margin-top: 32px;
-    font-size: 14px;
-    color: var(--ink-mute);
-  }
+  /* UEBER MICH */
+  .about-box { background: var(--white); border: 1px solid var(--line); border-radius: 20px; padding: 56px; max-width: 860px; margin: 0 auto; }
+  .about-box p { margin-bottom: 18px; color: var(--ink-soft); }
+  .about-box p.big { font-size: 1.4rem; color: var(--ink); }
+  .about-sign { margin-top: 28px; font-family: "Source Serif 4", Georgia, serif; font-size: 1.5rem; color: var(--ink); }
 
-  /* ABOUT / STORY */
-  .story {
-    background: var(--paper-warm);
-    padding: 90px 48px;
-  }
-  .story-inner {
-    max-width: 720px;
-    margin: 0 auto;
-    text-align: center;
-  }
-  .story-inner h2 {
-    font-size: 30px;
-    font-weight: 600;
-    letter-spacing: -0.3px;
-    margin-bottom: 24px;
-    line-height: 1.3;
-  }
-  .story-inner p {
-    font-size: 17px;
-    color: var(--ink-soft);
-    line-height: 1.75;
-    margin-bottom: 18px;
-  }
+  /* PREISE */
+  .prices { background: var(--sand); }
+  .price-list { background: var(--white); border: 1px solid var(--line); border-radius: 16px; max-width: 860px; }
+  .price-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; padding: 30px 32px; border-bottom: 1px solid var(--line); }
+  .price-row:last-child { border-bottom: none; }
+  .price-row p { color: var(--ink-soft); font-size: 1.125rem; }
+  .price { text-align: right; flex-shrink: 0; }
+  .price strong { display: block; font-size: 1.75rem; color: var(--ink); white-space: nowrap; }
+  .price span { font-size: 1.0625rem; color: var(--ink-soft); }
+  .price-note { margin-top: 24px; font-size: 1.125rem; color: var(--ink-soft); }
 
-  /* LEARN SECTION */
-  .learn {
-    padding: 90px 48px;
-    background: var(--paper);
-  }
-  .learn-inner {
-    max-width: 1040px;
-    margin: 0 auto;
-  }
-  .learn-inner h2 {
-    font-size: 36px;
-    font-weight: 600;
-    letter-spacing: -0.5px;
-    margin-bottom: 16px;
-    text-align: center;
-  }
-  .learn-sub {
-    font-size: 17px;
-    color: var(--ink-soft);
-    text-align: center;
-    margin-bottom: 48px;
-  }
-  .learn-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-  }
-  .learn-item {
-    background: var(--paper-warm);
-    border-radius: 14px;
-    padding: 28px 24px;
-    display: flex;
-    gap: 16px;
-    align-items: flex-start;
-  }
-  .learn-icon {
-    font-size: 28px;
-    flex-shrink: 0;
-  }
-  .learn-title {
-    font-size: 16px;
-    font-weight: 600;
-    margin-bottom: 6px;
-  }
-  .learn-text {
-    font-size: 14px;
-    color: var(--ink-soft);
-    line-height: 1.6;
-  }
+  /* ANGEHOERIGE */
+  .family-box { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center;
+    background: var(--accent-light); border-radius: 20px; padding: 48px 56px; }
+  .family-box p { color: var(--ink-soft); }
 
   /* FAQ */
-  .faq {
-    padding: 90px 48px;
-    background: var(--paper);
-  }
-  .faq-inner {
-    max-width: 720px;
-    margin: 0 auto;
-  }
-  .faq-inner h2 {
-    font-size: 36px;
-    font-weight: 600;
-    letter-spacing: -0.5px;
-    margin-bottom: 48px;
-    text-align: center;
-  }
-  .faq-item {
-    border-bottom: 1px solid var(--line);
-    padding: 24px 0;
-  }
-  .faq-item:first-of-type { border-top: 1px solid var(--line); }
-  .faq-question {
-    font-size: 17px;
-    font-weight: 600;
-    cursor: pointer;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-    user-select: none;
-  }
-  .faq-question::after {
-    content: "+";
-    font-size: 22px;
-    font-weight: 300;
-    color: var(--accent);
-    flex-shrink: 0;
-    transition: transform 0.2s;
-  }
-  .faq-item.open .faq-question::after {
-    transform: rotate(45deg);
-  }
-  .faq-answer {
-    font-size: 15.5px;
-    color: var(--ink-soft);
-    line-height: 1.7;
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.3s ease, padding 0.3s ease;
-  }
-  .faq-item.open .faq-answer {
-    max-height: 200px;
-    padding-top: 14px;
-  }
+  .faq-list { max-width: 860px; }
+  .faq-item { padding: 28px 0; border-bottom: 1px solid var(--line); }
+  .faq-item:first-child { border-top: 1px solid var(--line); }
+  .faq-item h3 { font-family: "Atkinson Hyperlegible", Arial, sans-serif; font-weight: 700; font-size: 1.3rem; }
+  .faq-item p { color: var(--ink-soft); }
 
-  /* WHATSAPP BUTTON */
-  .whatsapp-float {
-    position: fixed;
-    bottom: 28px;
-    right: 28px;
-    background: #25D366;
-    color: white;
-    border-radius: 50px;
-    padding: 14px 22px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 15px;
-    font-weight: 600;
-    box-shadow: 0 4px 20px rgba(37,211,102,0.4);
-    z-index: 200;
-    transition: transform 0.2s, box-shadow 0.2s;
+  /* KONTAKT */
+  .contact { background: var(--sand); }
+  .contact-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 56px; align-items: start; }
+  .call-box { background: var(--white); border: 1px solid var(--line); border-radius: 20px; padding: 40px; }
+  .call-box .btn { width: 100%; margin: 20px 0 16px; font-size: 1.4rem; }
+  .call-box p { color: var(--ink-soft); font-size: 1.125rem; }
+  form { background: var(--white); border: 1px solid var(--line); border-radius: 20px; padding: 40px; }
+  .form-group { margin-bottom: 22px; }
+  label { display: block; font-weight: 700; margin-bottom: 8px; font-size: 1.125rem; }
+  label .opt { font-weight: 400; color: var(--ink-soft); }
+  input, textarea {
+    width: 100%; min-height: 56px; padding: 14px 16px;
+    border: 2px solid #B9AE9C; border-radius: 10px;
+    font-family: inherit; font-size: 1.25rem; color: var(--ink); background: var(--white);
   }
-  .whatsapp-float:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 26px rgba(37,211,102,0.5);
-  }
-  .whatsapp-float svg {
-    width: 22px;
-    height: 22px;
-    fill: white;
-    flex-shrink: 0;
-  }
-
-  .nav-phone {
-    font-size: 15px;
-    color: var(--ink-soft);
-    font-weight: 500;
-  }
-  .nav-phone a { color: var(--ink-soft); }
-  .nav-phone a:hover { color: var(--ink); }
-
-  /* CONTACT FORM */
-  .contact {
-    padding: 90px 48px;
-    background: var(--paper);
-  }
-  .contact-inner {
-    max-width: 640px;
-    margin: 0 auto;
-  }
-  .contact-inner .section-eyebrow {
-    text-align: left;
-    margin-bottom: 12px;
-  }
-  .contact-inner h2 {
-    font-size: 32px;
-    font-weight: 600;
-    letter-spacing: -0.3px;
-    margin-bottom: 10px;
-    line-height: 1.3;
-  }
-  .contact-inner .contact-sub {
-    font-size: 16px;
-    color: var(--ink-soft);
-    margin-bottom: 40px;
-    line-height: 1.6;
-  }
-  .form-group {
-    margin-bottom: 20px;
-  }
-  .form-group label {
-    display: block;
-    font-size: 14px;
-    font-weight: 600;
-    margin-bottom: 7px;
-    color: var(--ink);
-  }
-  .form-group input,
-  .form-group textarea,
-  .form-group select {
-    width: 100%;
-    padding: 13px 16px;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    font-size: 15px;
-    font-family: inherit;
-    color: var(--ink);
-    background: var(--paper);
-    transition: border-color 0.2s;
-    appearance: none;
-  }
-  .form-group input:focus,
-  .form-group textarea:focus,
-  .form-group select:focus {
-    outline: none;
-    border-color: var(--accent);
-  }
-  .form-group textarea {
-    height: 130px;
-    resize: vertical;
-  }
-  .form-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-  }
-  .form-submit {
-    margin-top: 8px;
-    width: 100%;
-    padding: 16px;
-    background: var(--ink);
-    color: var(--paper);
-    border: none;
-    border-radius: 8px;
-    font-size: 16px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: opacity 0.2s;
-    font-family: inherit;
-  }
-  .form-submit:hover { opacity: 0.85; }
-  .form-note {
-    font-size: 13px;
-    color: var(--ink-mute);
-    text-align: center;
-    margin-top: 14px;
-  }
-  .form-success {
-    display: none;
-    background: var(--accent-light);
-    border: 1px solid var(--accent);
-    border-radius: 10px;
-    padding: 24px;
-    text-align: center;
-    margin-top: 20px;
-  }
-  .form-success p {
-    font-size: 16px;
-    color: var(--accent);
-    font-weight: 500;
-  }
-
-  /* CTA BLOCK */
-  .cta-block {
-    background: var(--ink);
-    padding: 90px 48px;
-    text-align: center;
-  }
-  .cta-block p {
-    font-size: 30px;
-    font-weight: 600;
-    line-height: 1.4;
-    color: var(--paper);
-    max-width: 600px;
-    margin: 0 auto 32px;
-    letter-spacing: -0.3px;
-  }
-  .cta-block .btn-white {
-    background: var(--paper);
-    color: var(--ink);
-    display: inline-block;
-    padding: 16px 30px;
-    border-radius: 6px;
-    font-size: 16px;
-    font-weight: 600;
-    transition: opacity 0.2s;
-  }
-  .cta-block .btn-white:hover { opacity: 0.9; }
+  textarea { min-height: 140px; resize: vertical; }
+  input:focus, textarea:focus { border-color: var(--accent); }
+  form .btn { width: 100%; }
+  .form-note { margin-top: 14px; font-size: 1.0625rem; color: var(--ink-soft); }
+  .form-msg { display: none; border-radius: 12px; padding: 24px; font-weight: 700; margin-top: 8px; }
+  .form-msg.ok { background: var(--accent-light); color: var(--accent-dark); border: 2px solid var(--accent); }
+  .form-msg.err { background: #FBEAE3; color: #7A2E12; border: 2px solid var(--warm); }
 
   /* FOOTER */
-  footer {
-    padding: 48px 48px 40px;
-    text-align: center;
-    font-size: 13px;
-    color: var(--ink-mute);
-    border-top: 1px solid var(--line);
-  }
-  .footer-impressum {
-    margin-top: 16px;
-    font-size: 12px;
-    color: var(--ink-mute);
-    line-height: 1.8;
-  }
+  footer { padding: 48px 0; font-size: 1.0625rem; color: var(--ink-soft); }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; }
+  footer a { color: var(--ink-soft); }
 
-  @media (max-width: 860px) {
-    .hero { grid-template-columns: 1fr; padding: 60px 24px; }
-    .why-grid, .service-grid { grid-template-columns: 1fr; }
-    h1 { font-size: 36px; }
-    nav { padding: 18px 24px; }
-    .nav-links { display: none; }
-    .why, .services, .pricing, .learn, .faq, .story, .cta-block, .contact { padding: 60px 24px; }
-    .pricing-grid, .learn-grid { grid-template-columns: 1fr; }
+  /* WHATSAPP */
+  .whatsapp-float {
+    position: fixed; right: 20px; bottom: 20px; z-index: 200;
+    display: inline-flex; align-items: center; gap: 10px;
+    min-height: 56px; padding: 12px 22px; border-radius: 40px;
+    background: #1A7F45; color: #fff; font-weight: 700; font-size: 1.125rem; text-decoration: none;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.18);
+  }
+  .whatsapp-float svg { width: 26px; height: 26px; fill: #fff; }
+
+  /* RESPONSIVE */
+  @media (max-width: 980px) {
+    .header-nav a.navlink { display: none; }
+    .hero-grid, .contact-grid, .family-box { grid-template-columns: 1fr; }
+    .hero-photo { max-width: 460px; aspect-ratio: 4 / 3.6; }
+    .help-grid { grid-template-columns: 1fr 1fr; }
+    .trust ul { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 640px) {
+    body { font-size: 1.1875rem; }
+    .wrap { padding: 0 20px; }
+    section { padding: 60px 0; }
+    .hero { padding: 40px 0 56px; }
+    .hero h1 { font-size: 2.25rem; }
+    .hero-lead { font-size: 1.25rem; }
+    h2 { font-size: 1.9rem; }
+    .cta-row .btn { width: 100%; }
+    .help-grid, .steps-grid, .trust ul { grid-template-columns: 1fr; }
+    .header-inner { min-height: 72px; }
+    .logo img { height: 28px; }
+    .header-call .long { display: none; }
+    .header-call .short { display: inline; }
+    .about-box, .family-box, form, .call-box { padding: 28px 22px; }
+    .price-row { flex-direction: column; gap: 8px; padding: 24px 22px; }
+    .price { text-align: left; }
     .whatsapp-float span { display: none; }
     .whatsapp-float { padding: 14px; border-radius: 50%; }
-    .form-row { grid-template-columns: 1fr; }
   }
 </style>
 </head>
 <body>
 
-<nav>
-  <div class="logo"><a href="#"><img src="images/logo.png" alt="Contrivo"></a></div>
-  <div class="nav-links">
-    <a href="#angebot">Angebot</a>
-    <a href="#warum">So funktioniert's</a>
-    <a href="#preise">Preise</a>
-    <a href="#faq">FAQ</a>
-    <a href="#ueber-mich">Über mich</a>
-    <span class="nav-phone"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline;vertical-align:middle;margin-right:4px"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.42 2 2 0 0 1 3.6 1.24h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.93a16 16 0 0 0 6.12 6.12l.95-.95a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><a href="tel:+41793706678">+41 79 370 66 78</a></span>
-    <a href="#kontakt" class="nav-cta">Termin vereinbaren</a>
+<header>
+  <div class="wrap header-inner">
+    <a href="#" class="logo"><img src="images/logo.png" alt="Contrivo – zur Startseite"></a>
+    <nav class="header-nav" aria-label="Hauptmenü">
+      <a class="navlink" href="#hilfe">Womit ich helfe</a>
+      <a class="navlink" href="#preise">Preise</a>
+      <a class="navlink" href="#ueber-mich">Über mich</a>
+      <a class="btn btn-primary header-call" href="tel:+41793706678">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.42 2 2 0 0 1 3.6 1.24h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.93a16 16 0 0 0 6.12 6.12l.95-.95a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span class="long">079 370 66 78</span><span class="short">Anrufen</span>
+      </a>
+    </nav>
   </div>
-</nav>
+</header>
 
+<main>
+
+<!-- HERO -->
 <section class="hero">
-  <div>
-    <p class="eyebrow">Persönliche IT-Begleitung Basel</p>
-    <h1>Was Sie suchen, ist näher als Sie denken.</h1>
-    <p class="hero-sub">Geduldige, persönliche Begleitung im Umgang mit Smartphone, Tablet und Computer. Bei Ihnen zuhause, in Ihrem Tempo.</p>
-    <div class="cta-row">
-      <a href="#kontakt" class="btn-primary">Kostenloses Erstgespräch</a>
-      <a href="#angebot" class="btn-secondary">Mehr erfahren →</a>
-    </div>
-  </div>
-  <div class="hero-image-wrap">
-    <div class="hero-image">
-      <img src="images/portrait.jpg" alt="Alain, Gründer von Contrivo">
-    </div>
-    <div class="hero-card">
-      <div class="hero-card-name">Alain — Contrivo</div>
-      <div class="hero-card-sub">14 Jahre IT-Erfahrung · Basel</div>
-    </div>
-  </div>
-</section>
-
-<section class="why" id="warum">
-  <p class="section-eyebrow">Warum Contrivo anders ist</p>
-  <div class="why-grid">
+  <div class="wrap hero-grid">
     <div>
-      <p class="why-num">GEDULD</p>
-      <h3 class="why-title">Ihr Tempo zählt.</h3>
-      <p class="why-text">Keine Hektik, keine Fachbegriffe. Wir gehen so lange, bis Sie es wirklich verstanden haben.</p>
+      <h1>Hilfe mit Handy, Tablet und Computer – geduldig und bei Ihnen zuhause.</h1>
+      <p class="hero-lead">Für Menschen ab 60 in Basel und Umgebung. Ich erkläre Ihnen alles in Ruhe und so oft, bis es sitzt. Ohne Fachwörter.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="tel:+41793706678">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.42 2 2 0 0 1 3.6 1.24h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.93a16 16 0 0 0 6.12 6.12l.95-.95a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Anrufen: 079 370 66 78
+        </a>
+        <a class="btn btn-secondary" href="#kontakt">Nachricht schreiben</a>
+      </div>
+      <p class="hero-note">Das erste Gespräch ist kostenlos und unverbindlich.</p>
     </div>
     <div>
-      <p class="why-num">VERTRAUEN</p>
-      <h3 class="why-title">Eine feste Ansprechperson.</h3>
-      <p class="why-text">Keine anonyme Hotline. Sie kennen mich, ich kenne Ihre Geräte und Ihre Fragen.</p>
-    </div>
-    <div>
-      <p class="why-num">BEITRAG</p>
-      <h3 class="why-title">Mehr als nur Technik.</h3>
-      <p class="why-text">Es geht um Teilhabe, Selbständigkeit und Verbindung — die Technik ist nur das Werkzeug dazu.</p>
+      <!-- TIPP: Hier am besten ein Foto ersetzen, auf dem Alain einer älteren Person am Tisch etwas am Handy zeigt. -->
+      <div class="hero-photo"><img src="images/portrait.jpg" alt="Alain Schönenberger, Gründer von Contrivo"></div>
+      <p class="hero-caption"><strong>Alain Schönenberger</strong> · 14 Jahre Erfahrung im IT-Support · aus Basel</p>
     </div>
   </div>
 </section>
 
-<section class="services" id="angebot">
-  <p class="section-eyebrow">Unsere Angebote</p>
-  <h2>Drei Wege zu mehr digitaler Sicherheit.</h2>
-  <div class="service-grid">
-    <div class="service-card">
-      <div class="service-icon">
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+<!-- VERTRAUEN -->
+<div class="trust">
+  <div class="wrap">
+    <ul>
+      <li>Erstes Gespräch kostenlos</li>
+      <li>Keine Fachwörter</li>
+      <li>Es gibt keine dummen Fragen</li>
+      <li>Bezahlung bar oder mit TWINT</li>
+    </ul>
+  </div>
+</div>
+
+<!-- WOMIT ICH HELFE -->
+<section id="hilfe">
+  <div class="wrap">
+    <h2>Womit ich Ihnen helfe</h2>
+    <p class="section-intro">Sie bringen Ihre Fragen mit – ich zeige es Ihnen an Ihrem eigenen Gerät.</p>
+    <div class="help-grid">
+      <div class="help-card">
+        <div class="help-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <h3>WhatsApp und Nachrichten</h3>
+        <p>Der Familie schreiben, Fotos schicken und Sprachnachrichten aufnehmen.</p>
       </div>
-      <h3 class="service-title">Hausbesuch</h3>
-      <p class="service-text">Persönliche Begleitung bei Ihnen zuhause. Ganz in Ihrem Tempo, ohne Zeitdruck.</p>
-      <a href="#kontakt" class="service-link">Mehr erfahren →</a>
+      <div class="help-card">
+        <div class="help-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div>
+        <h3>Videoanrufe</h3>
+        <p>Die Enkelkinder sehen und hören – egal, wo sie gerade sind.</p>
+      </div>
+      <div class="help-card">
+        <div class="help-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16"/><path d="M8 21l2-3"/><path d="M16 21l-2-3"/><circle cx="8.5" cy="14.5" r="1"/><circle cx="15.5" cy="14.5" r="1"/></svg></div>
+        <h3>SBB-App</h3>
+        <p>Billette kaufen und Verbindungen suchen – ganz ohne Schalter.</p>
+      </div>
+      <div class="help-card">
+        <div class="help-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+        <h3>Sicher im Internet</h3>
+        <p>Betrug erkennen, gute Passwörter wählen und ohne Angst surfen.</p>
+      </div>
+      <div class="help-card">
+        <div class="help-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></div>
+        <h3>Online einkaufen</h3>
+        <p>Lebensmittel, Medikamente oder Geschenke bequem von zuhause bestellen.</p>
+      </div>
+      <div class="help-card">
+        <div class="help-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
+        <h3>Neues Handy einrichten</h3>
+        <p>Kontakte und Fotos übertragen und alles einrichten – Schritt für Schritt.</p>
+      </div>
     </div>
-    <div class="service-card">
-      <div class="service-icon">
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+    <p class="help-more">Und alles andere, was Sie beschäftigt: E-Mails, Fotos, Einstellungen, Updates …</p>
+  </div>
+</section>
+
+<!-- ABLAUF -->
+<section class="steps" id="ablauf">
+  <div class="wrap">
+    <h2>So einfach geht's</h2>
+    <p class="section-intro">Drei Schritte – und Sie bestimmen das Tempo.</p>
+    <div class="steps-grid">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Sie rufen an oder schreiben</h3>
+        <p>Wir besprechen kurz, wo der Schuh drückt. Dieses erste Gespräch ist kostenlos.</p>
       </div>
-      <h3 class="service-title">Workshop</h3>
-      <p class="service-text">Gemeinsam lernen in kleiner Runde. Austausch und Wissen in entspannter Atmosphäre.</p>
-      <a href="#kontakt" class="service-link">Mehr erfahren →</a>
-    </div>
-    <div class="service-card">
-      <div class="service-icon">
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.42 2 2 0 0 1 3.6 1.24h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.93a16 16 0 0 0 6.12 6.12l.95-.95a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>Ich komme zu Ihnen</h3>
+        <p>Wir setzen uns zusammen an Ihren Tisch, mit Ihrem eigenen Gerät. Ohne Zeitdruck.</p>
       </div>
-      <h3 class="service-title">Telefonsupport</h3>
-      <p class="service-text">Schnelle Hilfe bei akuten Fragen — ein Anruf genügt.</p>
-      <a href="#kontakt" class="service-link">Mehr erfahren →</a>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Sie können es selbst</h3>
+        <p>Wir üben, bis Sie sich sicher fühlen. Und wenn später eine Frage auftaucht, bin ich weiterhin für Sie da.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="pricing" id="preise">
-  <p class="section-eyebrow">Transparente Preise</p>
-  <h2>Klare Kosten, keine Überraschungen.</h2>
-  <p class="pricing-sub">Das erste Kennenlerngespräch ist kostenlos — danach wissen wir beide, ob es passt.</p>
-  <div class="pricing-grid">
-
-    <div class="pricing-card">
-      <p class="pricing-name">Hausbesuch</p>
-      <div class="pricing-price">CHF 100</div>
-      <p class="pricing-duration">60 Minuten · bei Ihnen zuhause</p>
-      <ul class="pricing-features">
-        <li>Persönliche Begleitung vor Ort</li>
-        <li>Smartphone, Tablet oder Computer</li>
-        <li>Anfahrt in Basel &amp; Baselland inkl.</li>
-        <li>Kein Fachjargon, Ihr Tempo</li>
-      </ul>
-      <a href="#kontakt" class="pricing-cta">Termin anfragen</a>
-    </div>
-
-    <div class="pricing-card featured">
-      <div class="pricing-badge">Beliebt</div>
-      <p class="pricing-name">Workshop</p>
-      <div class="pricing-price">CHF 200</div>
-      <p class="pricing-duration">2 Stunden · 2–4 Personen</p>
-      <ul class="pricing-features">
-        <li>Gemeinsam lernen in kleiner Gruppe</li>
-        <li>Thema nach Wunsch wählbar</li>
-        <li>Austausch mit Gleichgesinnten</li>
-        <li>Günstiger als Einzelbegleitung</li>
-      </ul>
-      <a href="#kontakt" class="pricing-cta">Platz reservieren</a>
-    </div>
-
-    <div class="pricing-card">
-      <p class="pricing-name">Telefonsupport</p>
-      <div class="pricing-price">CHF 40</div>
-      <p class="pricing-duration">30 Minuten · per Telefon</p>
-      <ul class="pricing-features">
-        <li>Schnelle Hilfe bei akuten Fragen</li>
-        <li>Kein Termin nötig</li>
-        <li>Abrechnung in 15-Min.-Schritten</li>
-        <li>Ideal für einfache Probleme</li>
-      </ul>
-      <a href="#kontakt" class="pricing-cta">Jetzt anfragen</a>
-    </div>
-
-  </div>
-  <p class="pricing-note">Alle Preise inkl. MwSt. · Kostenloses Erstgespräch (20 Min.) für alle Angebote</p>
-</section>
-
-<section class="learn">
-  <div class="learn-inner">
-    <p class="section-eyebrow">Was Sie bei mir lernen können</p>
-    <h2>Konkrete Hilfe für den digitalen Alltag.</h2>
-    <p class="learn-sub">Kein Kurs, kein Skript — sondern genau das, was Sie brauchen.</p>
-    <div class="learn-grid">
-
-      <div class="learn-item">
-        <div class="learn-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-        </div>
-        <div>
-          <p class="learn-title">WhatsApp</p>
-          <p class="learn-text">Mit Familie und Freunden in Kontakt bleiben — Nachrichten, Fotos und Sprachnachrichten verschicken.</p>
-        </div>
-      </div>
-
-      <div class="learn-item">
-        <div class="learn-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
-        </div>
-        <div>
-          <p class="learn-title">Videoanrufe</p>
-          <p class="learn-text">Enkelkinder per FaceTime oder Zoom sehen — egal wo sie auf der Welt sind.</p>
-        </div>
-      </div>
-
-      <div class="learn-item">
-        <div class="learn-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 3H8L6 7h12z"/><path d="M12 12v4"/><path d="M8 14h8"/></svg>
-        </div>
-        <div>
-          <p class="learn-title">SBB-App</p>
-          <p class="learn-text">Tickets kaufen und Verbindungen suchen — direkt vom Smartphone, ohne Schalter.</p>
-        </div>
-      </div>
-
-      <div class="learn-item">
-        <div class="learn-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-        </div>
-        <div>
-          <p class="learn-title">Sicher im Internet</p>
-          <p class="learn-text">Betrug erkennen, Passwörter verwalten und sorglos surfen — ohne Angst.</p>
-        </div>
-      </div>
-
-      <div class="learn-item">
-        <div class="learn-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-        </div>
-        <div>
-          <p class="learn-title">Online-Einkaufen</p>
-          <p class="learn-text">Medikamente, Lebensmittel oder Geschenke bequem von zuhause bestellen.</p>
-        </div>
-      </div>
-
-      <div class="learn-item">
-        <div class="learn-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-        </div>
-        <div>
-          <p class="learn-title">Neues Gerät einrichten</p>
-          <p class="learn-text">iPhone, Android, Tablet oder Computer — wir richten es gemeinsam ein, Schritt für Schritt.</p>
-        </div>
-      </div>
-
+<!-- UEBER MICH -->
+<section id="ueber-mich">
+  <div class="wrap">
+    <div class="about-box">
+      <h2>Ich bin Alain.</h2>
+      <p class="big">Seit 14 Jahren arbeite ich im IT-Support. Dabei habe ich immer wieder gesehen, wie viele ältere Menschen sich von der digitalen Welt ausgeschlossen fühlen.</p>
+      <p>Nicht weil sie es nicht können – sondern weil ihnen niemand die Zeit und Geduld schenkt, es in Ruhe zu lernen. Genau diese Zeit nehme ich mir.</p>
+      <p>Bei mir müssen Sie sich für keine Frage schämen. Wir fangen dort an, wo Sie stehen, und gehen erst weiter, wenn Sie es verstanden haben.</p>
+      <p>Der Name Contrivo kommt vom lateinischen «contribuere» – etwas beitragen. Das ist mein Beitrag: Wissen weitergeben, Vertrauen aufbauen, Menschen verbinden.</p>
+      <p class="about-sign">Alain Schönenberger</p>
     </div>
   </div>
 </section>
 
-<section class="faq" id="faq">
-  <div class="faq-inner">
+<!-- KUNDENSTIMMEN: einblenden, sobald echte Zitate vorliegen (mit Einverständnis, Vorname + Quartier)
+<section>
+  <div class="wrap">
+    <h2>Das sagen meine Kundinnen und Kunden</h2>
+    <blockquote>«…»<br>– Vorname, Quartier</blockquote>
+  </div>
+</section>
+-->
+
+<!-- PREISE -->
+<section class="prices" id="preise">
+  <div class="wrap">
+    <h2>Was es kostet</h2>
+    <p class="section-intro">Klare Preise, keine versteckten Kosten. Das erste Gespräch (ca. 20 Minuten) ist immer kostenlos.</p>
+    <div class="price-list">
+      <div class="price-row">
+        <div>
+          <h3>Hausbesuch</h3>
+          <p>60 Minuten bei Ihnen zuhause. Anfahrt in Basel und Baselland inbegriffen.</p>
+        </div>
+        <div class="price"><strong>CHF 100</strong><span>pro Stunde</span></div>
+      </div>
+      <div class="price-row">
+        <div>
+          <h3>Gemeinsam in kleiner Runde</h3>
+          <p>2 Stunden für 2 bis 4 Personen – zum Beispiel mit Freundinnen, Nachbarn oder Ihrem Partner. Thema nach Wunsch.</p>
+        </div>
+        <div class="price"><strong>ab CHF 50</strong><span>pro Person (CHF 200 pro Gruppe)</span></div>
+      </div>
+      <div class="price-row">
+        <div>
+          <h3>Hilfe am Telefon</h3>
+          <p>Für schnelle Fragen, ohne Termin. Abgerechnet wird in 15-Minuten-Schritten.</p>
+        </div>
+        <div class="price"><strong>CHF 40</strong><span>pro 30 Minuten</span></div>
+      </div>
+    </div>
+    <p class="price-note">Alle Preise inkl. MwSt. Sie bezahlen bar oder mit TWINT direkt nach dem Termin.</p>
+  </div>
+</section>
+
+<!-- ANGEHOERIGE -->
+<section>
+  <div class="wrap">
+    <div class="family-box">
+      <div>
+        <h2>Sie suchen Hilfe für Ihre Mutter oder Ihren Vater?</h2>
+        <p>Wenn Sie selbst wenig Zeit haben oder weit weg wohnen: Rufen Sie mich an. Wir besprechen gemeinsam, was Ihre Eltern brauchen. Ein Hausbesuch eignet sich auch gut als Geschenk – auf Wunsch mit Gutschein.</p>
+      </div>
+      <a class="btn btn-primary" href="tel:+41793706678">Jetzt anrufen</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
     <h2>Häufige Fragen</h2>
-
-    <div class="faq-item">
-      <div class="faq-question">Welche Geräte betreust du?</div>
-      <div class="faq-answer">iPhone, Android, Windows und Mac — egal welches Gerät Sie haben.</div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <h3>Ich habe wirklich keine Ahnung von Technik. Ist das ein Problem?</h3>
+        <p>Überhaupt nicht – genau dafür bin ich da. Wir fangen ganz am Anfang an, wenn Sie das möchten.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Welche Geräte kennen Sie?</h3>
+        <p>iPhone, Android-Handys, Tablets sowie Computer mit Windows oder Mac – egal, welches Gerät Sie haben.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Wo sind Sie unterwegs?</h3>
+        <p>In Basel und Umgebung – überall dort, wo ich Sie innerhalb von etwa 20 Minuten erreiche.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Muss ich etwas vorbereiten?</h3>
+        <p>Nein. Was Sie allenfalls bereithalten sollten, besprechen wir im kostenlosen ersten Gespräch.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Wie bezahle ich?</h3>
+        <p>Bar oder mit TWINT, direkt nach dem Termin.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Was passiert mit meinen Daten?</h3>
+        <p>Ihre Daten gehören Ihnen. Ich behandle alles vertraulich und gebe nichts weiter. Und weil Datenschutz so wichtig ist, sprechen wir bei jedem Termin auch darüber.</p>
+      </div>
     </div>
-
-    <div class="faq-item">
-      <div class="faq-question">In welchem Gebiet bist du tätig?</div>
-      <div class="faq-answer">Basel und Umgebung — überall dort, wo ich Sie innerhalb von 20 Minuten erreiche.</div>
-    </div>
-
-    <div class="faq-item">
-      <div class="faq-question">Wie läuft ein Besuch oder Workshop ab?</div>
-      <div class="faq-answer">Vor jedem Besuch sprechen wir kurz miteinander — damit ich weiss, was Sie wirklich beschäftigt und bestens vorbereitet ankomme. Keine verlorene Minute.</div>
-    </div>
-
-    <div class="faq-item">
-      <div class="faq-question">Muss ich etwas vorbereiten?</div>
-      <div class="faq-answer">Das klären wir gemeinsam im kostenlosen Erstgespräch.</div>
-    </div>
-
-    <div class="faq-item">
-      <div class="faq-question">Wie kann ich bezahlen?</div>
-      <div class="faq-answer">Bar oder TWINT — unkompliziert, direkt nach der Sitzung.</div>
-    </div>
-
-    <div class="faq-item">
-      <div class="faq-question">Was ist mit meinen Daten und meiner Privatsphäre?</div>
-      <div class="faq-answer">Ihre Daten gehören Ihnen. Ich behandle sie vertraulich und gebe nichts weiter. Und weil Datenschutz im digitalen Alltag so wichtig ist, sprechen wir darüber bei jeder Sitzung.</div>
-    </div>
-
   </div>
 </section>
 
-<section class="story" id="ueber-mich">
-  <div class="story-inner">
-    <h2>Contrivo kommt vom lateinischen „contribuere" — etwas beitragen.</h2>
-    <p>Nach 14 Jahren im IT-Support habe ich gesehen, wie viele ältere Menschen sich von der digitalen Welt ausgeschlossen fühlen — nicht weil sie es nicht können, sondern weil ihnen niemand die Zeit und Geduld schenkt, es in Ruhe zu lernen.</p>
-    <p>Contrivo ist mein Beitrag dazu: Wissen weitergeben, Vertrauen aufbauen, Menschen verbinden. Ganz ohne Fachjargon, ganz in Ihrem Tempo.</p>
-  </div>
-</section>
-
+<!-- KONTAKT -->
 <section class="contact" id="kontakt">
-  <div class="contact-inner">
-    <p class="section-eyebrow">Kontakt</p>
-    <h2>Schreiben Sie mir.</h2>
-    <p class="contact-sub">Kein Formular-Stress — einfach ausfüllen, absenden, fertig. Ich melde mich innerhalb von 24 Stunden bei Ihnen.</p>
-    <p class="contact-sub" style="margin-bottom: 16px;">Oder rufen Sie mich direkt an: <a href="tel:+41793706678" style="color: var(--accent); font-weight: 600;">+41 79 370 66 78</a></p>
+  <div class="wrap contact-grid">
+    <div class="call-box">
+      <h2>Rufen Sie mich einfach an.</h2>
+      <p>Am einfachsten ist ein kurzer Anruf. Falls ich gerade nicht abnehmen kann, rufe ich Sie zurück.</p>
+      <a class="btn btn-primary" href="tel:+41793706678">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.42 2 2 0 0 1 3.6 1.24h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.93a16 16 0 0 0 6.12 6.12l.95-.95a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        079 370 66 78
+      </a>
+      <p>Oder per E-Mail: <a href="mailto:info@contrivo.ch">info@contrivo.ch</a></p>
+    </div>
 
-    <form id="contact-form" action="https://formspree.io/f/meebevvk" method="POST">
-      <div class="form-row">
+    <div>
+      <form id="contact-form" action="https://formspree.io/f/meebevvk" method="POST">
+        <h3>Lieber schreiben?</h3>
+        <p style="color:var(--ink-soft); margin-bottom:24px; font-size:1.125rem;">Ich rufe Sie innerhalb von 24 Stunden zurück.</p>
         <div class="form-group">
-          <label for="name">Name</label>
-          <input type="text" id="name" name="name" placeholder="Ihr Name" required>
+          <label for="name">Ihr Name</label>
+          <input type="text" id="name" name="name" autocomplete="name" required>
         </div>
         <div class="form-group">
-          <label for="phone">Telefon</label>
-          <input type="tel" id="phone" name="phone" placeholder="079 000 00 00">
+          <label for="phone">Ihre Telefonnummer</label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel" required>
         </div>
-      </div>
-      <div class="form-group">
-        <label for="email">E-Mail</label>
-        <input type="email" id="email" name="email" placeholder="ihre@email.ch" required>
-      </div>
-      <div class="form-group">
-        <label for="angebot">Ich interessiere mich für</label>
-        <select id="angebot" name="angebot">
-          <option value="">— Bitte wählen —</option>
-          <option value="Hausbesuch">Hausbesuch</option>
-          <option value="Workshop">Workshop</option>
-          <option value="Telefonsupport">Telefonsupport</option>
-          <option value="Anderes">Anderes / weiss noch nicht</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label for="nachricht">Ihre Nachricht</label>
-        <textarea id="nachricht" name="nachricht" placeholder="Was beschäftigt Sie? Was möchten Sie lernen oder lösen?"></textarea>
-      </div>
-      <button type="submit" class="form-submit">Nachricht senden</button>
-      <p class="form-note">Ihre Daten werden vertraulich behandelt und nicht weitergegeben.</p>
-    </form>
-
-    <div class="form-success" id="form-success">
-      <p>✓ Vielen Dank! Ich melde mich bald bei Ihnen.</p>
+        <div class="form-group">
+          <label for="email">Ihre E-Mail <span class="opt">(freiwillig)</span></label>
+          <input type="email" id="email" name="email" autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label for="nachricht">Worum geht es? <span class="opt">(freiwillig)</span></label>
+          <textarea id="nachricht" name="nachricht"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Nachricht senden</button>
+        <p class="form-note">Ihre Angaben werden vertraulich behandelt und nicht weitergegeben.</p>
+      </form>
+      <div class="form-msg ok" id="form-ok" role="status">Vielen Dank! Ich rufe Sie bald zurück.</div>
+      <div class="form-msg err" id="form-err" role="alert">Das hat leider nicht geklappt. Bitte rufen Sie mich an: 079 370 66 78.</div>
     </div>
   </div>
 </section>
 
-<section class="cta-block">
-  <p>Sie müssen nicht alles auf einmal verstehen.</p>
-  <a href="#kontakt" class="btn-white">Jetzt kostenlos kennenlernen</a>
-</section>
+</main>
 
 <footer>
-  © 2025 Contrivo · <a href="mailto:info@contrivo.ch" style="color: var(--ink-mute);">info@contrivo.ch</a>
-  <div class="footer-impressum">
-    <strong>Impressum</strong><br>
-    Alain Schönenberger · Markgräflerstrasse 16 · 4057 Basel<br>
-    <a href="tel:+41793706678" style="color: var(--ink-mute);">+41 79 370 66 78</a> · <a href="mailto:alain@contrivo.ch" style="color: var(--ink-mute);">alain@contrivo.ch</a>
+  <div class="wrap">
+    <div>
+      <strong>Contrivo</strong> · Alain Schönenberger<br>
+      Markgräflerstrasse 16 · 4057 Basel
+    </div>
+    <div>
+      <a href="tel:+41793706678">079 370 66 78</a><br>
+      <a href="mailto:alain@contrivo.ch">alain@contrivo.ch</a>
+    </div>
+    <div>© 2026 Contrivo</div>
   </div>
 </footer>
 
-<a href="https://wa.me/41793706678" target="_blank" class="whatsapp-float" aria-label="WhatsApp">
-  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+<a href="https://wa.me/41793706678" target="_blank" rel="noopener" class="whatsapp-float" aria-label="Über WhatsApp schreiben">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
   <span>WhatsApp</span>
 </a>
 
 <script>
-  // FAQ accordion
-  document.querySelectorAll('.faq-question').forEach(q => {
-    q.addEventListener('click', () => {
-      const item = q.parentElement;
-      const isOpen = item.classList.contains('open');
-      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
-      if (!isOpen) item.classList.add('open');
-    });
-  });
-
-  // Contact form
   const form = document.getElementById('contact-form');
-  const success = document.getElementById('form-success');
-
-  form.addEventListener('submit', async function(e) {
+  const ok = document.getElementById('form-ok');
+  const err = document.getElementById('form-err');
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const data = new FormData(form);
-    const response = await fetch(form.action, {
-      method: 'POST',
-      body: data,
-      headers: { 'Accept': 'application/json' }
-    });
-    if (response.ok) {
-      form.style.display = 'none';
-      success.style.display = 'block';
+    err.style.display = 'none';
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      });
+      if (res.ok) {
+        form.style.display = 'none';
+        ok.style.display = 'block';
+      } else {
+        err.style.display = 'block';
+      }
+    } catch (_) {
+      err.style.display = 'block';
     }
   });
 </script>
